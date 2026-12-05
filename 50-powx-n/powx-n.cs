@@ -1,18 +1,24 @@
 public class Solution {
     public double MyPow(double x, int n) {
         long binaryform = n;
-        if(n < 0){
+        bool isNegative = false;
+
+        if (binaryform < 0) {
+            isNegative = true;
             binaryform = -binaryform;
-            x = 1/x;
         }
-        double pow = 1;
-        while(binaryform > 0){
-            if(binaryform% 2 == 1){
-                pow = pow*x;
+
+        double pow = 1.0;
+        double current = x;
+
+        while (binaryform > 0) {
+            if ((binaryform & 1L) == 1L) {
+                pow *= current;
             }
-            x = x*x;
-            binaryform = binaryform/2;
+            current *= current;
+            binaryform >>= 1;
         }
-        return pow;
+
+        return isNegative ? 1.0 / pow : pow;
     }
 }
